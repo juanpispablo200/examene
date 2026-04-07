@@ -4,634 +4,363 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🧘 Cuestionario de Yoga 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --saffron: #E8824A;
-    --deep: #1a1a2e;
-    --sage: #7BAF8E;
-    --cream: #FDF6EC;
-    --gold: #C9A84C;
-    --lotus: #D4748C;
-    --sky: #5B8DB8;
-    --correct: #4CAF50;
-    --wrong: #E53935;
-    --card-bg: #ffffff;
-    --shadow: 0 8px 32px rgba(26,26,46,0.10);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--deep);
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    background: linear-gradient(135deg, var(--deep) 0%, #2d2d5e 60%, #3a2a5e 100%);
-    color: white;
-    padding: 2.5rem 2rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(232,130,74,0.18) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .header-emoji { font-size: 3.5rem; display: block; margin-bottom: 0.5rem; animation: float 3s ease-in-out infinite; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-  header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
-    font-weight: 900;
-    letter-spacing: -0.5px;
-    line-height: 1.15;
-  }
-  header p { opacity: 0.75; margin-top: 0.5rem; font-size: 1rem; font-weight: 300; }
-
-  /* TIMER */
-  #timer-bar {
-    background: var(--deep);
-    display: flex; align-items: center; justify-content: center;
-    gap: 1rem; padding: 0.75rem 1.5rem;
-    position: sticky; top: 0; z-index: 100;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
-  }
-  #timer-display {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem; font-weight: 700;
-    color: var(--saffron);
-    min-width: 90px; text-align: center;
-    transition: color 0.3s;
-  }
-  #timer-display.urgent { color: var(--lotus); animation: pulse 0.8s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
-  #timer-bar .label { color: #aaa; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
-  .progress-wrap { flex: 1; max-width: 320px; height: 6px; background: #333; border-radius: 99px; overflow: hidden; }
-  #timer-progress { height: 100%; background: linear-gradient(90deg, var(--sage), var(--saffron)); border-radius: 99px; transition: width 1s linear, background 0.5s; }
-
-  /* MAIN */
-  main { max-width: 820px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
-
-  /* SECTION TITLE */
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem; font-weight: 700;
-    color: var(--deep);
-    border-left: 5px solid var(--saffron);
-    padding-left: 1rem;
-    margin: 2.5rem 0 1.2rem;
-  }
-  .section-subtitle { color: #888; font-size: 0.88rem; margin-bottom: 1.5rem; padding-left: 1.2rem; }
-
-  /* QUESTION CARD */
-  .q-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    padding: 1.4rem 1.6rem;
-    margin-bottom: 1rem;
-    border: 2px solid transparent;
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
-    position: relative;
-  }
-  .q-card:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(26,26,46,0.13); }
-  .q-card.correct { border-color: var(--correct); background: #f0faf1; }
-  .q-card.wrong { border-color: var(--wrong); background: #fff5f5; }
-
-  .q-num {
-    display: inline-block;
-    background: var(--saffron);
-    color: white;
-    font-size: 0.7rem; font-weight: 700;
-    border-radius: 99px; padding: 2px 10px;
-    margin-bottom: 0.6rem; letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-  .q-text {
-    font-size: 1rem; font-weight: 500; line-height: 1.55;
-    margin-bottom: 1rem; color: var(--deep);
-  }
-
-  /* TRUE/FALSE */
-  .tf-options { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .tf-btn {
-    flex: 1; min-width: 110px;
-    padding: 0.7rem 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    background: #f8f8f8;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem; font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-  }
-  .tf-btn:hover:not(:disabled) { border-color: var(--saffron); background: #fff8f3; color: var(--saffron); }
-  .tf-btn.selected { border-color: var(--sky); background: var(--sky); color: white; }
-  .tf-btn.is-correct { border-color: var(--correct) !important; background: var(--correct) !important; color: white !important; }
-  .tf-btn.is-wrong { border-color: var(--wrong) !important; background: var(--wrong) !important; color: white !important; }
-
-  /* MULTIPLE CHOICE */
-  .mc-options { display: flex; flex-direction: column; gap: 0.5rem; }
-  .mc-btn {
-    display: flex; align-items: center; gap: 0.8rem;
-    padding: 0.7rem 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    background: #f8f8f8;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.92rem; font-weight: 400;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
-  }
-  .mc-btn:hover:not(:disabled) { border-color: var(--saffron); background: #fff8f3; }
-  .mc-btn.selected { border-color: var(--sky); background: var(--sky); color: white; }
-  .mc-btn .opt-label {
-    display: inline-block;
-    min-width: 26px; height: 26px;
-    background: rgba(0,0,0,0.08);
-    border-radius: 50%;
-    text-align: center; line-height: 26px;
-    font-weight: 700; font-size: 0.8rem;
-    flex-shrink: 0;
-    transition: background 0.2s;
-  }
-  .mc-btn.selected .opt-label { background: rgba(255,255,255,0.25); }
-  .mc-btn.is-correct { border-color: var(--correct) !important; background: var(--correct) !important; color: white !important; }
-  .mc-btn.is-wrong { border-color: var(--wrong) !important; background: var(--wrong) !important; color: white !important; }
-  .mc-btn.is-correct .opt-label, .mc-btn.is-wrong .opt-label { background: rgba(255,255,255,0.25); }
-
-  /* FEEDBACK */
-  .q-feedback {
-    margin-top: 0.8rem;
-    font-size: 0.88rem; font-weight: 500;
-    border-radius: 8px; padding: 0.5rem 0.8rem;
-    display: none;
-  }
-  .q-feedback.show { display: block; }
-  .q-feedback.correct-fb { background: #e8f5e9; color: #2e7d32; }
-  .q-feedback.wrong-fb { background: #ffebee; color: #c62828; }
-
-  /* SUBMIT */
-  .submit-wrap { text-align: center; margin: 2.5rem 0 1.5rem; }
-  #submit-btn {
-    background: linear-gradient(135deg, var(--saffron), var(--gold));
-    color: white;
-    border: none; border-radius: 99px;
-    padding: 1rem 3.5rem;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem; font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 6px 24px rgba(232,130,74,0.35);
-    transition: transform 0.2s, box-shadow 0.2s;
-    letter-spacing: 0.3px;
-  }
-  #submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(232,130,74,0.45); }
-  #submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-  /* RESULT */
-  #result-box {
-    display: none;
-    background: linear-gradient(135deg, var(--deep), #2d2d5e);
-    color: white;
-    border-radius: 20px;
-    padding: 2rem;
-    text-align: center;
-    margin: 2rem 0;
-    box-shadow: 0 12px 40px rgba(26,26,46,0.25);
-  }
-  #result-box .big-score {
-    font-family: 'Playfair Display', serif;
-    font-size: 4rem; font-weight: 900;
-    color: var(--saffron);
-    line-height: 1;
-  }
-  #result-box .score-label { opacity: 0.7; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
-  #result-box .result-msg { font-size: 1.2rem; margin: 0.8rem 0 1.2rem; font-weight: 500; }
-  #result-box .breakdown { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
-  .break-item { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 0.8rem 1.2rem; min-width: 110px; }
-  .break-item .num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--sage); }
-  .break-item .lbl { font-size: 0.78rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
-
-  #retry-btn {
-    margin-top: 1.5rem;
-    background: var(--sage);
-    color: white; border: none; border-radius: 99px;
-    padding: 0.8rem 2.5rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem; font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s, opacity 0.2s;
-  }
-  #retry-btn:hover { transform: scale(1.05); opacity: 0.9; }
-
-  /* PROGRESS */
-  #q-progress {
-    color: #aaa; font-size: 0.82rem;
-    text-align: right; margin-bottom: 0.5rem;
-    letter-spacing: 0.5px;
-  }
-
-  @media(max-width:520px){
-    .tf-options { flex-direction: column; }
-    header h1 { font-size: 1.4rem; }
-    .q-card { padding: 1rem 1rem; }
-    #submit-btn { padding: 0.9rem 2rem; font-size: 1rem; }
-  }
+:root{--saffron:#E8824A;--deep:#1a1a2e;--sage:#7BAF8E;--cream:#FDF6EC;--gold:#C9A84C;--lotus:#D4748C;--sky:#5B8DB8;--correct:#4CAF50;--wrong:#E53935;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);min-height:100vh;display:flex;flex-direction:column;}
+header{background:linear-gradient(135deg,var(--deep) 0%,#2d2d5e 60%,#3a2a5e 100%);color:white;padding:1.8rem 1.5rem 1.4rem;text-align:center;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(232,130,74,.18) 0%,transparent 70%);pointer-events:none;}
+.header-emoji{font-size:2.8rem;display:block;margin-bottom:.3rem;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,4vw,2.2rem);font-weight:900;line-height:1.2;}
+header p{opacity:.7;font-size:.88rem;margin-top:.3rem;}
+#timer-bar{background:var(--deep);display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.6rem 1.2rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+#timer-display{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--saffron);min-width:80px;text-align:center;transition:color .3s;}
+#timer-display.urgent{color:var(--lotus);animation:pulse .8s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.t-label{color:#999;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;}
+.progress-wrap{flex:1;max-width:280px;height:6px;background:#333;border-radius:99px;overflow:hidden;}
+#timer-progress{height:100%;background:linear-gradient(90deg,var(--sage),var(--saffron));border-radius:99px;transition:width 1s linear,background .5s;}
+#q-counter{color:white;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.1);border-radius:99px;padding:.25rem .8rem;white-space:nowrap;}
+#dots-bar{background:#f0e8dc;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;border-bottom:1px solid #e0d5c5;}
+.dot{width:12px;height:12px;border-radius:50%;background:#d0c4b0;transition:background .3s,transform .3s;}
+.dot.done-ok{background:var(--correct);}
+.dot.done-bad{background:var(--wrong);}
+.dot.current{background:var(--saffron);transform:scale(1.4);}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1rem 3rem;}
+#q-wrap{width:100%;max-width:680px;animation:slideIn .35s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.q-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--saffron);color:white;border-radius:99px;padding:.3rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.9rem;}
+.q-type-tag{background:rgba(255,255,255,.2);border-radius:99px;padding:.1rem .5rem;font-size:.68rem;}
+.q-card{background:#fff;border-radius:20px;box-shadow:0 8px 32px rgba(26,26,46,.11);padding:2rem 2rem 1.6rem;border:2px solid transparent;transition:border-color .3s;}
+.q-card.correct{border-color:var(--correct);background:#f0faf1;}
+.q-card.wrong{border-color:var(--wrong);background:#fff5f5;}
+.q-text{font-size:1.12rem;font-weight:500;line-height:1.6;margin-bottom:1.4rem;color:var(--deep);}
+.tf-opts{display:flex;gap:.75rem;flex-wrap:wrap;}
+.tf-btn{flex:1;min-width:120px;padding:.85rem 1rem;border:2px solid #e0e0e0;border-radius:12px;background:#f8f8f8;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.tf-btn:hover:not(:disabled){border-color:var(--saffron);background:#fff8f3;color:var(--saffron);transform:translateY(-2px);}
+.tf-btn.is-correct{border-color:var(--correct)!important;background:var(--correct)!important;color:white!important;}
+.tf-btn.is-wrong{border-color:var(--wrong)!important;background:var(--wrong)!important;color:white!important;}
+.mc-opts{display:flex;flex-direction:column;gap:.55rem;}
+.mc-btn{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem;border:2px solid #e0e0e0;border-radius:12px;background:#f8f8f8;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:400;cursor:pointer;transition:all .2s;text-align:left;}
+.mc-btn:hover:not(:disabled){border-color:var(--saffron);background:#fff8f3;transform:translateX(4px);}
+.mc-btn.is-correct{border-color:var(--correct)!important;background:var(--correct)!important;color:white!important;}
+.mc-btn.is-wrong{border-color:var(--wrong)!important;background:var(--wrong)!important;color:white!important;}
+.opt-label{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;background:rgba(0,0,0,.08);border-radius:50%;font-weight:700;font-size:.8rem;flex-shrink:0;}
+.mc-btn.is-correct .opt-label,.mc-btn.is-wrong .opt-label{background:rgba(255,255,255,.25);}
+.q-feedback{margin-top:1rem;font-size:.9rem;font-weight:500;border-radius:10px;padding:.6rem .9rem;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.correct-fb{background:#e8f5e9;color:#2e7d32;}
+.q-feedback.wrong-fb{background:#ffebee;color:#c62828;}
+#next-btn{display:none;margin-top:1.2rem;width:100%;background:linear-gradient(135deg,var(--saffron),var(--gold));color:white;border:none;border-radius:12px;padding:1rem;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(232,130,74,.3);transition:transform .2s,box-shadow .2s;letter-spacing:.3px;}
+#next-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,130,74,.4);}
+#result-screen{display:none;width:100%;max-width:640px;background:linear-gradient(135deg,var(--deep),#2d2d5e);color:white;border-radius:24px;padding:2.5rem 2rem;text-align:center;box-shadow:0 16px 48px rgba(26,26,46,.3);animation:slideIn .4s ease;}
+.big-score{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:var(--saffron);line-height:1;}
+.score-sub{opacity:.6;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;}
+.result-msg{font-size:1.15rem;margin:1rem 0 1.5rem;font-weight:500;}
+.breakdown{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.break-item{background:rgba(255,255,255,.1);border-radius:14px;padding:.9rem 1.3rem;min-width:100px;}
+.break-item .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--sage);}
+.break-item .lbl{font-size:.72rem;opacity:.7;text-transform:uppercase;letter-spacing:.5px;}
+#retry-btn{margin-top:1.8rem;background:var(--sage);color:white;border:none;border-radius:99px;padding:.85rem 2.5rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:transform .2s,opacity .2s;}
+#retry-btn:hover{transform:scale(1.06);}
+#start-screen{width:100%;max-width:600px;text-align:center;animation:slideIn .4s ease;}
+#start-screen .big-icon{font-size:4rem;display:block;margin-bottom:1rem;animation:float 3s ease-in-out infinite;}
+#start-screen h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;margin-bottom:.8rem;}
+#start-screen p{color:#666;line-height:1.6;margin-bottom:.5rem;font-size:.95rem;}
+.info-grid{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin:1.2rem 0 1.8rem;}
+.info-chip{background:#fff;border:2px solid #e0d5c5;border-radius:12px;padding:.6rem 1rem;font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.4rem;}
+#start-btn{background:linear-gradient(135deg,var(--saffron),var(--gold));color:white;border:none;border-radius:99px;padding:1.1rem 3.5rem;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;cursor:pointer;box-shadow:0 8px 28px rgba(232,130,74,.35);transition:transform .2s,box-shadow .2s;}
+#start-btn:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(232,130,74,.45);}
+@media(max-width:520px){.tf-opts{flex-direction:column;}.q-card{padding:1.4rem 1.2rem;}.big-score{font-size:4rem;}}
 </style>
 </head>
 <body>
 
 <header>
   <span class="header-emoji">🧘</span>
-  <h1>Cuestionario de Evaluación Final<br>Formación de YOGA 2026</h1>
-  <p>100 preguntas · Verdadero/Falso y Selección Múltiple</p>
+  <h1>Cuestionario de Yoga 2026</h1>
+  <p>100 preguntas · Aleatorio · Una a la vez</p>
 </header>
 
-<div id="timer-bar">
-  <span class="label">⏱ Tiempo</span>
+<div id="timer-bar" style="display:none;">
+  <span class="t-label">⏱</span>
   <div id="timer-display">30:00</div>
   <div class="progress-wrap"><div id="timer-progress" style="width:100%"></div></div>
-  <span class="label" id="answered-count">0/100</span>
+  <div id="q-counter">1 / 100</div>
 </div>
 
+<div id="dots-bar" style="display:none;"></div>
+
 <main>
-  <div id="q-progress"></div>
-
-  <div class="section-title">Parte I — Verdadero y Falso</div>
-  <p class="section-subtitle">Selecciona Verdadero (V) o Falso (F) para cada afirmación.</p>
-  <div id="tf-section"></div>
-
-  <div class="section-title">Parte II — Selección Múltiple</div>
-  <p class="section-subtitle">Elige la opción correcta (A, B, C o D).</p>
-  <div id="mc-section"></div>
-
-  <div class="submit-wrap">
-    <button id="submit-btn" onclick="submitQuiz()">📋 Calificar Cuestionario</button>
+  <!-- START -->
+  <div id="start-screen">
+    <span class="big-icon">🌸</span>
+    <h2>¿Listo para el examen?</h2>
+    <p>Las preguntas aparecen <strong>una por una</strong> en orden <strong>aleatorio</strong>.<br>
+       Al responder verás inmediatamente si es correcto, luego pasas a la siguiente.</p>
+    <div class="info-grid">
+      <div class="info-chip">📝 100 preguntas</div>
+      <div class="info-chip">⏱ 30 minutos</div>
+      <div class="info-chip">🔀 Orden aleatorio</div>
+      <div class="info-chip">✅ Corrección inmediata</div>
+    </div>
+    <button id="start-btn" onclick="startQuiz()">🧘 Comenzar</button>
   </div>
 
-  <div id="result-box">
-    <div class="score-label">Puntaje Final</div>
+  <!-- QUESTION -->
+  <div id="q-wrap" style="display:none;">
+    <div class="q-badge">
+      <span id="q-num-label">Pregunta 1</span>
+      <span class="q-type-tag" id="q-type-tag">V/F</span>
+    </div>
+    <div class="q-card" id="q-card">
+      <div class="q-text" id="q-text"></div>
+      <div id="q-options"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+    </div>
+    <button id="next-btn" onclick="nextQuestion()">Siguiente pregunta →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen">
+    <div style="font-size:3rem;margin-bottom:.5rem">🏆</div>
+    <div class="score-sub">Puntaje Final</div>
     <div class="big-score" id="score-display">0</div>
-    <div style="opacity:0.5;font-size:0.85rem">de 100 puntos</div>
+    <div style="opacity:.5;font-size:.8rem">de 100 puntos</div>
     <div class="result-msg" id="result-msg"></div>
     <div class="breakdown">
-      <div class="break-item"><div class="num" id="tf-score">0</div><div class="lbl">V/F correctas</div></div>
-      <div class="break-item"><div class="num" id="mc-score">0</div><div class="lbl">Selección correctas</div></div>
-      <div class="break-item"><div class="num" id="wrong-count">0</div><div class="lbl">Incorrectas</div></div>
+      <div class="break-item"><div class="num" id="r-correct">0</div><div class="lbl">Correctas</div></div>
+      <div class="break-item"><div class="num" id="r-wrong">0</div><div class="lbl">Incorrectas</div></div>
+      <div class="break-item"><div class="num" id="r-pct">0%</div><div class="lbl">Porcentaje</div></div>
     </div>
     <button id="retry-btn" onclick="resetQuiz()">🔄 Intentar de Nuevo</button>
   </div>
 </main>
 
 <script>
-// ============================================================
-//  DATA
-// ============================================================
-const tfQuestions = [
-  {q:"El yoga puede definirse como un sistema de formación humana total.", a:true},
-  {q:"El yoga es únicamente una gimnasia física.", a:false},
-  {q:"La palabra \"Yoga\" proviene del sánscrito \"Yug\" y significa unión.", a:true},
-  {q:"El yoga se originó en América Latina.", a:false},
-  {q:"Patanjali es reconocido como uno de los principales teorizadores del yoga.", a:true},
-  {q:"El Yoga-sutra fue atribuido a Patanjali.", a:true},
-  {q:"El yoga busca la plenitud solamente física y no espiritual.", a:false},
-  {q:"En los textos revisados, el yoga enfatiza la meditación y la liberación.", a:true},
-  {q:"El yoga da más importancia a la parte ideológica y psíquica que a la somática y corporal.", a:true},
-  {q:"El yoga es presentado como un medio para alcanzar la plenitud.", a:true},
-  {q:"En la estructura de clase propuesta, el mantra OM se canta tres veces.", a:true},
-  {q:"Moola Bandha consiste en una contracción relacionada con la zona del perineo.", a:true},
-  {q:"Uddiyana Bandha se relaciona con la elevación de la musculatura por debajo del ombligo.", a:true},
-  {q:"Jalandhara Bandha se realiza elevando el mentón hacia arriba sin control cervical.", a:false},
-  {q:"El calentamiento de articulaciones puede hacerse sentados o parados.", a:true},
-  {q:"En el calentamiento general se recomienda comenzar por las rodillas.", a:false},
-  {q:"En la secuencia de calentamiento se menciona baddhakonasana para calentar las caderas.", a:true},
-  {q:"El objetivo de esa secuencia de calentamiento incluye abrir el pecho y activar el chakra del corazón.", a:true},
-  {q:"Surya Namaskar puede utilizarse para abrir la práctica de asanas.", a:true},
-  {q:"Según el material, Surya Namaskar no ayuda a calentar el cuerpo.", a:false},
-  {q:"Pranayama significa control de la respiración.", a:true},
-  {q:"Pranayama es el cuarto de los ocho miembros del yoga.", a:true},
-  {q:"El prana se describe como energía vital.", a:true},
-  {q:"La ansiedad está relacionada con la respiración abdominal profunda, según el texto.", a:false},
-  {q:"El control respiratorio puede ayudar a interrumpir patrones emocionales no deseados.", a:true},
-  {q:"El pranayama favorece la atención, la concentración, la serenidad y el equilibrio físico y mental.", a:true},
-  {q:"Los antiguos yoguis clasificaban la actividad del prana en \"vayus\".", a:true},
-  {q:"La postura ideal para pranayama mencionada es Padmasana.", a:true},
-  {q:"Vishnu Mudra se realiza con la mano izquierda, según el material.", a:false},
-  {q:"Gyan Mudra consiste en unir las yemas del pulgar y del índice.", a:true},
-  {q:"Ujjayi también es conocida como la respiración del océano.", a:true},
-  {q:"Ujjayi se usa para dispersar la atención mental.", a:false},
-  {q:"Ujjayi ayuda a crear fuego interno durante la práctica.", a:true},
-  {q:"Samavritti es una respiración cuadrada con cuatro fases de igual duración.", a:true},
-  {q:"Bhastrika es descrita como una técnica de respiración relacionada con el fuelle.", a:true},
-  {q:"En pranayama siempre se debe inhalar elevando los hombros y tensando el abdomen.", a:false},
-  {q:"La respiración abdominal ayuda a que los pulmones utilicen mejor su capacidad.", a:true},
-  {q:"Entre las técnicas refrescantes se mencionan Shitali, Sitkari y Kaki.", a:true},
-  {q:"Entre las técnicas equilibrantes se mencionan Nadi Sodhana y Samavritti.", a:true},
-  {q:"El pranayama no tiene relación alguna con la mente.", a:false},
-  {q:"El yoga terapéutico puede adaptarse a adultos mayores, niños y personas con discapacidad.", a:true},
-  {q:"El yoga terapéutico se enfoca solo en la recuperación física.", a:false},
-  {q:"En yoga terapéutico se usan soportes como bloques, cinturones, sillas, mantas o cuerdas.", a:true},
-  {q:"La alineación corporal, especialmente de la columna, es un aspecto importante en yoga terapéutico.", a:true},
-  {q:"En yogaterapia se realiza un diagnóstico a nivel físico, energético y mental.", a:true},
-  {q:"Las relajaciones profundas pueden incluir visualizaciones curativas y autoafirmaciones positivas.", a:true},
-  {q:"La respiración profunda es considerada fundamental para aliviar estrés, fatiga mental, angustia y depresión.", a:true},
-  {q:"Las posturas reconstituyentes se sostienen menos tiempo que las asanas normales.", a:false},
-  {q:"El ayurveda busca equilibrar los cinco elementos presentes en el organismo.", a:true},
-  {q:"Según el material, el ayurveda reconoce solo cuatro sabores.", a:false},
+const allQ=[
+{type:'tf',q:"El yoga puede definirse como un sistema de formación humana total.",a:true},
+{type:'tf',q:"El yoga es únicamente una gimnasia física.",a:false},
+{type:'tf',q:'La palabra "Yoga" proviene del sánscrito "Yug" y significa unión.',a:true},
+{type:'tf',q:"El yoga se originó en América Latina.",a:false},
+{type:'tf',q:"Patanjali es reconocido como uno de los principales teorizadores del yoga.",a:true},
+{type:'tf',q:"El Yoga-sutra fue atribuido a Patanjali.",a:true},
+{type:'tf',q:"El yoga busca la plenitud solamente física y no espiritual.",a:false},
+{type:'tf',q:"En los textos revisados, el yoga enfatiza la meditación y la liberación.",a:true},
+{type:'tf',q:"El yoga da más importancia a la parte ideológica y psíquica que a la somática y corporal.",a:true},
+{type:'tf',q:"El yoga es presentado como un medio para alcanzar la plenitud.",a:true},
+{type:'tf',q:"En la estructura de clase propuesta, el mantra OM se canta tres veces.",a:true},
+{type:'tf',q:"Moola Bandha consiste en una contracción relacionada con la zona del perineo.",a:true},
+{type:'tf',q:"Uddiyana Bandha se relaciona con la elevación de la musculatura por debajo del ombligo.",a:true},
+{type:'tf',q:"Jalandhara Bandha se realiza elevando el mentón hacia arriba sin control cervical.",a:false},
+{type:'tf',q:"El calentamiento de articulaciones puede hacerse sentados o parados.",a:true},
+{type:'tf',q:"En el calentamiento general se recomienda comenzar por las rodillas.",a:false},
+{type:'tf',q:"En la secuencia de calentamiento se menciona baddhakonasana para calentar las caderas.",a:true},
+{type:'tf',q:"El objetivo de esa secuencia de calentamiento incluye abrir el pecho y activar el chakra del corazón.",a:true},
+{type:'tf',q:"Surya Namaskar puede utilizarse para abrir la práctica de asanas.",a:true},
+{type:'tf',q:"Según el material, Surya Namaskar no ayuda a calentar el cuerpo.",a:false},
+{type:'tf',q:"Pranayama significa control de la respiración.",a:true},
+{type:'tf',q:"Pranayama es el cuarto de los ocho miembros del yoga.",a:true},
+{type:'tf',q:"El prana se describe como energía vital.",a:true},
+{type:'tf',q:"La ansiedad está relacionada con la respiración abdominal profunda, según el texto.",a:false},
+{type:'tf',q:"El control respiratorio puede ayudar a interrumpir patrones emocionales no deseados.",a:true},
+{type:'tf',q:"El pranayama favorece la atención, la concentración, la serenidad y el equilibrio físico y mental.",a:true},
+{type:'tf',q:'Los antiguos yoguis clasificaban la actividad del prana en "vayus".',a:true},
+{type:'tf',q:"La postura ideal para pranayama mencionada es Padmasana.",a:true},
+{type:'tf',q:"Vishnu Mudra se realiza con la mano izquierda, según el material.",a:false},
+{type:'tf',q:"Gyan Mudra consiste en unir las yemas del pulgar y del índice.",a:true},
+{type:'tf',q:"Ujjayi también es conocida como la respiración del océano.",a:true},
+{type:'tf',q:"Ujjayi se usa para dispersar la atención mental.",a:false},
+{type:'tf',q:"Ujjayi ayuda a crear fuego interno durante la práctica.",a:true},
+{type:'tf',q:"Samavritti es una respiración cuadrada con cuatro fases de igual duración.",a:true},
+{type:'tf',q:"Bhastrika es descrita como una técnica de respiración relacionada con el fuelle.",a:true},
+{type:'tf',q:"En pranayama siempre se debe inhalar elevando los hombros y tensando el abdomen.",a:false},
+{type:'tf',q:"La respiración abdominal ayuda a que los pulmones utilicen mejor su capacidad.",a:true},
+{type:'tf',q:"Entre las técnicas refrescantes se mencionan Shitali, Sitkari y Kaki.",a:true},
+{type:'tf',q:"Entre las técnicas equilibrantes se mencionan Nadi Sodhana y Samavritti.",a:true},
+{type:'tf',q:"El pranayama no tiene relación alguna con la mente.",a:false},
+{type:'tf',q:"El yoga terapéutico puede adaptarse a adultos mayores, niños y personas con discapacidad.",a:true},
+{type:'tf',q:"El yoga terapéutico se enfoca solo en la recuperación física.",a:false},
+{type:'tf',q:"En yoga terapéutico se usan soportes como bloques, cinturones, sillas, mantas o cuerdas.",a:true},
+{type:'tf',q:"La alineación corporal, especialmente de la columna, es un aspecto importante en yoga terapéutico.",a:true},
+{type:'tf',q:"En yogaterapia se realiza un diagnóstico a nivel físico, energético y mental.",a:true},
+{type:'tf',q:"Las relajaciones profundas pueden incluir visualizaciones curativas y autoafirmaciones positivas.",a:true},
+{type:'tf',q:"La respiración profunda es considerada fundamental para aliviar estrés, fatiga mental, angustia y depresión.",a:true},
+{type:'tf',q:"Las posturas reconstituyentes se sostienen menos tiempo que las asanas normales.",a:false},
+{type:'tf',q:"El ayurveda busca equilibrar los cinco elementos presentes en el organismo.",a:true},
+{type:'tf',q:"Según el material, el ayurveda reconoce solo cuatro sabores.",a:false},
+{type:'mc',q:"¿Qué significa la palabra Yoga?",opts:["Fuerza","Unión","Respiración","Movimiento"],a:1},
+{type:'mc',q:"¿Dónde se originó el yoga?",opts:["China","Egipto","India","Grecia"],a:2},
+{type:'mc',q:"¿Quién fue señalado como principal teorizador del yoga?",opts:["Buda","Patanjali","Krishna","Feuerbach"],a:1},
+{type:'mc',q:"El yoga es presentado como:",opts:["Un deporte competitivo","Solo gimnasia física","Un medio para alcanzar plenitud","Una terapia exclusivamente muscular"],a:2},
+{type:'mc',q:"¿Qué enfatiza el yoga según el material?",opts:["Solo la fuerza física","La meditación y la liberación","Solo la flexibilidad","La velocidad corporal"],a:1},
+{type:'mc',q:"¿Qué se canta al inicio de la estructura de la clase?",opts:["Gayatri","OM","Soham","Shanti"],a:1},
+{type:'mc',q:"¿Cuántas veces se canta el mantra OM al inicio?",opts:["1 vez","2 veces","3 veces","5 veces"],a:2},
+{type:'mc',q:'¿Cómo se denominan los "candados" energéticos en yoga?',opts:["Vayus","Bandhas","Mudras","Chakras"],a:1},
+{type:'mc',q:"¿Cuál de los siguientes es un bandha?",opts:["Padmasana","Jalandhara","Savasana","Ujjayi"],a:1},
+{type:'mc',q:"¿Qué bandha se relaciona con la musculatura por debajo del ombligo?",opts:["Moola Bandha","Jalandhara Bandha","Uddiyana Bandha","Vishnu Mudra"],a:2},
+{type:'mc',q:"El calentamiento articular debe comenzar:",opts:["Desde los pies hacia arriba","Desde el cuello hacia abajo","Desde las rodillas","Desde las muñecas"],a:1},
+{type:'mc',q:"El calentamiento articular puede realizarse:",opts:["Solo acostado","Solo de pie","Sentado o parado","Solo en Padmasana"],a:2},
+{type:'mc',q:"¿Qué postura se menciona para calentar las caderas?",opts:["Savasana","Baddhakonasana","Tadasana","Chakrasana"],a:1},
+{type:'mc',q:"Un objetivo de la secuencia de calentamiento es:",opts:["Cerrar el pecho","Activar el chakra del corazón","Detener la respiración","Fatigar el cuerpo"],a:1},
+{type:'mc',q:"Surya Namaskar ayuda a:",opts:["Enfriar únicamente los pies","Calentar el cuerpo","Dormir al alumno","Sustituir toda la clase"],a:1},
+{type:'mc',q:"¿Qué significa Surya?",opts:["Luna","Respiración","Sol","Movimiento"],a:2},
+{type:'mc',q:"¿Qué significa Namaskar?",opts:["Silencio","Saludo o reverencia","Energía","Meditación"],a:1},
+{type:'mc',q:"¿Cuántas asanas tiene el saludo al sol clásico?",opts:["8","10","12","14"],a:2},
+{type:'mc',q:"¿Cuál es la primera postura del saludo al sol?",opts:["Bhujangasana","Utthanasana","Namaskarasana","Urdha Hastasana"],a:2},
+{type:'mc',q:"¿Cuál es la segunda postura del saludo al sol?",opts:["Urdha Hastasana","Adho Mukha Svanasana","Bhujangasana","Ashwa Sanchalanasana"],a:0},
+{type:'mc',q:"¿En qué postura del saludo al sol la respiración se mantiene suspendida?",opts:["Primera","Cuarta","Sexta","Duodécima"],a:2},
+{type:'mc',q:"¿Qué postura corresponde a la postura de la cobra?",opts:["Utthanasana","Bhujangasana","Padmasana","Janusirsasana"],a:1},
+{type:'mc',q:"¿Qué es pranayama?",opts:["Un tipo de mantra","Un saludo ritual","El control de la respiración","Una secuencia de asanas"],a:2},
+{type:'mc',q:"Pranayama es considerado:",opts:["El primer miembro del yoga","El cuarto miembro del yoga","El séptimo miembro del yoga","El último miembro del yoga"],a:1},
+{type:'mc',q:"¿Qué es prana?",opts:["Un músculo del abdomen","Una forma de masaje","Energía vital","Un tipo de postura"],a:2},
+{type:'mc',q:"La ansiedad está relacionada, según el material, con:",opts:["Respiración abdominal","Respiración torácica","Respiración nasal alterna","Respiración retenida"],a:1},
+{type:'mc',q:"El pranayama favorece:",opts:["Desorden mental","Rigidez emocional","Atención y serenidad","Solo fuerza física"],a:2},
+{type:'mc',q:"Los antiguos yoguis clasificaban la actividad del prana en:",opts:["Mudras","Vayus","Nadis","Koshas"],a:1},
+{type:'mc',q:"Durante la práctica de yoga, la respiración recomendada es:",opts:["Torácica rápida","Bucal forzada","Abdominal o diafragmática","Corta y superficial"],a:2},
+{type:'mc',q:"Las extensiones facilitan principalmente:",opts:["La exhalación","La inspiración","La retención externa","La apnea forzada"],a:1},
+{type:'mc',q:"Las flexiones favorecen:",opts:["La inspiración","La expulsión","La suspensión del aire","La vibración mental"],a:1},
+{type:'mc',q:"¿Qué técnica se compara con el fuelle de un herrero?",opts:["Ujjayi","Nadi Shodhana","Bastrika","Samavritti"],a:2},
+{type:'mc',q:"¿Qué se busca con la repetición rítmica de un mantra?",opts:["Agotar el cuerpo","Relajarse y concentrarse","Dormirse rápidamente","Aumentar la tensión mental"],a:1},
+{type:'mc',q:"¿Cómo se llaman las cuentas usadas para repetir mantras?",opts:["Nadis","Malas","Vayus","Granthis"],a:1},
+{type:'mc',q:"Repetir un mantra 108 veces se llama:",opts:["Dharana","Japa","Pratyahara","Vinyasa"],a:1},
+{type:'mc',q:"La palabra mantra se divide en:",opts:["Pra y na","Om y tra","Man y tra","Sat y nam"],a:2},
+{type:'mc',q:"Según el material, el mantra es:",opts:["Solo una palabra decorativa","Sonido y vibración","Solo silencio mental","Un tipo de asana"],a:1},
+{type:'mc',q:"El yoga terapéutico está enfocado en recuperar la salud:",opts:["Solo a nivel físico","Solo a nivel energético","Físico, mental, emocional y energético","Solo a nivel muscular"],a:2},
+{type:'mc',q:"El yoga terapéutico es especialmente indicado para:",opts:["Solo atletas de alto rendimiento","Personas con limitaciones de movimiento o lesión","Solo niños","Solo monjes"],a:1},
+{type:'mc',q:"En yoga terapéutico se pueden usar:",opts:["Solo pesas","Soportes, bloques, cinturones y sillas","Solo máquinas","Ningún apoyo externo"],a:1},
+{type:'mc',q:"En yogaterapia se realiza un diagnóstico a nivel:",opts:["Óseo, digestivo y cardíaco","Físico, energético y mental","Muscular, renal y articular","Respiratorio, dental y visual"],a:1},
+{type:'mc',q:"Las relajaciones profundas en yoga terapéutico pueden incluir:",opts:["Saltos repetitivos","Visualizaciones curativas","Competencia física","Hiperventilación"],a:1},
+{type:'mc',q:"Las posturas reconstituyentes se sostienen:",opts:["Menos tiempo que las asanas normales","Más tiempo que las asanas normales","Solo un segundo","Sin respirar"],a:1},
+{type:'mc',q:"La respiración profunda en yoga terapéutico ayuda a aliviar:",opts:["Estrés y fatiga mental","Solo hambre","Únicamente dolor muscular","Solamente insomnio"],a:0},
+{type:'mc',q:"¿Qué significa Ayurveda?",opts:["Unión del cuerpo","Ciencia o conocimiento de la vida","Respiración sagrada","Terapia de fuego"],a:1},
+{type:'mc',q:"¿Dónde se originó el ayurveda?",opts:["Japón","India","Perú","Tíbet"],a:1},
+{type:'mc',q:"Según el ayurveda, la salud y la enfermedad dependen del equilibrio de:",opts:["Tres músculos","Siete órganos","Cinco elementos","Dos energías solamente"],a:2},
+{type:'mc',q:"¿Cuál de los siguientes es uno de los cinco elementos mencionados?",opts:["Metal","Éter","Electricidad","Plasma"],a:1},
+{type:'mc',q:"Cuando hay exceso o desequilibrio de elementos, según el ayurveda:",opts:["Aumenta automáticamente la salud","Se produce la enfermedad","Se fortalece el ego","Se elimina el prana"],a:1},
+{type:'mc',q:"Para equilibrar las fuerzas, el ayurveda recurre a:",opts:["Solo cirugías","Solo ejercicios de fuerza","Alimentos, hierbas, masajes, hábitos y condiciones ambientales","Solo mantras"],a:2},
 ];
 
-const mcQuestions = [
-  {q:"¿Qué significa la palabra Yoga?", opts:["Fuerza","Unión","Respiración","Movimiento"], a:1},
-  {q:"¿Dónde se originó el yoga?", opts:["China","Egipto","India","Grecia"], a:2},
-  {q:"¿Quién fue señalado como principal teorizador del yoga?", opts:["Buda","Patanjali","Krishna","Feuerbach"], a:1},
-  {q:"El yoga es presentado como:", opts:["Un deporte competitivo","Solo gimnasia física","Un medio para alcanzar plenitud","Una terapia exclusivamente muscular"], a:2},
-  {q:"¿Qué enfatiza el yoga según el material?", opts:["Solo la fuerza física","La meditación y la liberación","Solo la flexibilidad","La velocidad corporal"], a:1},
-  {q:"¿Qué se canta al inicio de la estructura de la clase?", opts:["Gayatri","OM","Soham","Shanti"], a:1},
-  {q:"¿Cuántas veces se canta el mantra OM al inicio?", opts:["1 vez","2 veces","3 veces","5 veces"], a:2},
-  {q:"¿Cómo se denominan los \"candados\" energéticos en yoga?", opts:["Vayus","Bandhas","Mudras","Chakras"], a:1},
-  {q:"¿Cuál de los siguientes es un bandha?", opts:["Padmasana","Jalandhara","Savasana","Ujjayi"], a:1},
-  {q:"¿Qué bandha se relaciona con la musculatura por debajo del ombligo?", opts:["Moola Bandha","Jalandhara Bandha","Uddiyana Bandha","Vishnu Mudra"], a:2},
-  {q:"El calentamiento articular debe comenzar:", opts:["Desde los pies hacia arriba","Desde el cuello hacia abajo","Desde las rodillas","Desde las muñecas"], a:1},
-  {q:"El calentamiento articular puede realizarse:", opts:["Solo acostado","Solo de pie","Sentado o parado","Solo en Padmasana"], a:2},
-  {q:"¿Qué postura se menciona para calentar las caderas?", opts:["Savasana","Baddhakonasana","Tadasana","Chakrasana"], a:1},
-  {q:"Un objetivo de la secuencia de calentamiento es:", opts:["Cerrar el pecho","Activar el chakra del corazón","Detener la respiración","Fatigar el cuerpo"], a:1},
-  {q:"Surya Namaskar ayuda a:", opts:["Enfriar únicamente los pies","Calentar el cuerpo","Dormir al alumno","Sustituir toda la clase"], a:1},
-  {q:"¿Qué significa Surya?", opts:["Luna","Respiración","Sol","Movimiento"], a:2},
-  {q:"¿Qué significa Namaskar?", opts:["Silencio","Saludo o reverencia","Energía","Meditación"], a:1},
-  {q:"¿Cuántas asanas tiene el saludo al sol clásico?", opts:["8","10","12","14"], a:2},
-  {q:"¿Cuál es la primera postura del saludo al sol?", opts:["Bhujangasana","Utthanasana","Namaskarasana","Urdha Hastasana"], a:2},
-  {q:"¿Cuál es la segunda postura del saludo al sol?", opts:["Urdha Hastasana","Adho Mukha Svanasana","Bhujangasana","Ashwa Sanchalanasana"], a:0},
-  {q:"¿En qué postura del saludo al sol la respiración se mantiene suspendida?", opts:["Primera","Cuarta","Sexta","Duodécima"], a:2},
-  {q:"¿Qué postura corresponde a la postura de la cobra?", opts:["Utthanasana","Bhujangasana","Padmasana","Janusirsasana"], a:1},
-  {q:"¿Qué es pranayama?", opts:["Un tipo de mantra","Un saludo ritual","El control de la respiración","Una secuencia de asanas"], a:2},
-  {q:"Pranayama es considerado:", opts:["El primer miembro del yoga","El cuarto miembro del yoga","El séptimo miembro del yoga","El último miembro del yoga"], a:1},
-  {q:"¿Qué es prana?", opts:["Un músculo del abdomen","Una forma de masaje","Energía vital","Un tipo de postura"], a:2},
-  {q:"La ansiedad está relacionada, según el material, con:", opts:["Respiración abdominal","Respiración torácica","Respiración nasal alterna","Respiración retenida"], a:1},
-  {q:"El pranayama favorece:", opts:["Desorden mental","Rigidez emocional","Atención y serenidad","Solo fuerza física"], a:2},
-  {q:"Los antiguos yoguis clasificaban la actividad del prana en:", opts:["Mudras","Vayus","Nadis","Koshas"], a:1},
-  {q:"Durante la práctica de yoga, la respiración recomendada es:", opts:["Torácica rápida","Bucal forzada","Abdominal o diafragmática","Corta y superficial"], a:2},
-  {q:"Las extensiones facilitan principalmente:", opts:["La exhalación","La inspiración","La retención externa","La apnea forzada"], a:1},
-  {q:"Las flexiones favorecen:", opts:["La inspiración","La expulsión","La suspensión del aire","La vibración mental"], a:1},
-  {q:"¿Qué técnica se compara con el fuelle de un herrero?", opts:["Ujjayi","Nadi Shodhana","Bastrika","Samavritti"], a:2},
-  {q:"¿Qué se busca con la repetición rítmica de un mantra?", opts:["Agotar el cuerpo","Relajarse y concentrarse","Dormirse rápidamente","Aumentar la tensión mental"], a:1},
-  {q:"¿Cómo se llaman las cuentas usadas para repetir mantras?", opts:["Nadis","Malas","Vayus","Granthis"], a:1},
-  {q:"Repetir un mantra 108 veces se llama:", opts:["Dharana","Japa","Pratyahara","Vinyasa"], a:1},
-  {q:"La palabra mantra se divide en:", opts:["Pra y na","Om y tra","Man y tra","Sat y nam"], a:2},
-  {q:"Según el material, el mantra es:", opts:["Solo una palabra decorativa","Sonido y vibración","Solo silencio mental","Un tipo de asana"], a:1},
-  {q:"El yoga terapéutico está enfocado en recuperar la salud:", opts:["Solo a nivel físico","Solo a nivel energético","Físico, mental, emocional y energético","Solo a nivel muscular"], a:2},
-  {q:"El yoga terapéutico es especialmente indicado para:", opts:["Solo atletas de alto rendimiento","Personas con limitaciones de movimiento o lesión","Solo niños","Solo monjes"], a:1},
-  {q:"En yoga terapéutico se pueden usar:", opts:["Solo pesas","Soportes, bloques, cinturones y sillas","Solo máquinas","Ningún apoyo externo"], a:1},
-  {q:"En yogaterapia se realiza un diagnóstico a nivel:", opts:["Óseo, digestivo y cardíaco","Físico, energético y mental","Muscular, renal y articular","Respiratorio, dental y visual"], a:1},
-  {q:"Las relajaciones profundas en yoga terapéutico pueden incluir:", opts:["Saltos repetitivos","Visualizaciones curativas","Competencia física","Hiperventilación"], a:1},
-  {q:"Las posturas reconstituyentes se sostienen:", opts:["Menos tiempo que las asanas normales","Más tiempo que las asanas normales","Solo un segundo","Sin respirar"], a:1},
-  {q:"La respiración profunda en yoga terapéutico ayuda a aliviar:", opts:["Estrés y fatiga mental","Solo hambre","Únicamente dolor muscular","Solamente insomnio"], a:0},
-  {q:"¿Qué significa Ayurveda?", opts:["Unión del cuerpo","Ciencia o conocimiento de la vida","Respiración sagrada","Terapia de fuego"], a:1},
-  {q:"¿Dónde se originó el ayurveda?", opts:["Japón","India","Perú","Tíbet"], a:1},
-  {q:"Según el ayurveda, la salud y la enfermedad dependen del equilibrio de:", opts:["Tres músculos","Siete órganos","Cinco elementos","Dos energías solamente"], a:2},
-  {q:"¿Cuál de los siguientes es uno de los cinco elementos mencionados?", opts:["Metal","Éter","Electricidad","Plasma"], a:1},
-  {q:"Cuando hay exceso o desequilibrio de elementos, según el ayurveda:", opts:["Aumenta automáticamente la salud","Se produce la enfermedad","Se fortalece el ego","Se elimina el prana"], a:1},
-  {q:"Para equilibrar las fuerzas, el ayurveda recurre a:", opts:["Solo cirugías","Solo ejercicios de fuerza","Alimentos, hierbas, masajes, hábitos y condiciones ambientales","Solo mantras"], a:2},
-];
+let shuffled=[],current=0,correctCount=0,answered=false,timerInterval,totalSecs=1800;
+const TOTAL=1800;
 
-// ============================================================
-//  STATE
-// ============================================================
-let tfAnswers = new Array(50).fill(null);
-let mcAnswers = new Array(50).fill(null);
-let submitted = false;
-let timerInterval;
-let totalSeconds = 30 * 60;
-let answeredCount = 0;
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
-// ============================================================
-//  BUILD UI
-// ============================================================
-function buildTF() {
-  const container = document.getElementById('tf-section');
-  tfQuestions.forEach((item, i) => {
-    const card = document.createElement('div');
-    card.className = 'q-card';
-    card.id = `tf-card-${i}`;
-    card.innerHTML = `
-      <span class="q-num">Pregunta ${i+1}</span>
-      <div class="q-text">${item.q}</div>
-      <div class="tf-options">
-        <button class="tf-btn" id="tf-${i}-true" onclick="selectTF(${i}, true)">✅ Verdadero</button>
-        <button class="tf-btn" id="tf-${i}-false" onclick="selectTF(${i}, false)">❌ Falso</button>
-      </div>
-      <div class="q-feedback" id="tf-fb-${i}"></div>
-    `;
-    container.appendChild(card);
-  });
+function startQuiz(){
+  shuffled=shuffle(allQ);current=0;correctCount=0;answered=false;totalSecs=TOTAL;
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('timer-bar').style.display='flex';
+  document.getElementById('dots-bar').style.display='flex';
+  buildDots();renderQuestion();startTimer();
 }
 
-function buildMC() {
-  const container = document.getElementById('mc-section');
-  const labels = ['A','B','C','D'];
-  mcQuestions.forEach((item, i) => {
-    const card = document.createElement('div');
-    card.className = 'q-card';
-    card.id = `mc-card-${i}`;
-    const optsHtml = item.opts.map((opt, j) => `
-      <button class="mc-btn" id="mc-${i}-${j}" onclick="selectMC(${i},${j})">
-        <span class="opt-label">${labels[j]}</span>${opt}
-      </button>`).join('');
-    card.innerHTML = `
-      <span class="q-num">Pregunta ${i+51}</span>
-      <div class="q-text">${item.q}</div>
-      <div class="mc-options">${optsHtml}</div>
-      <div class="q-feedback" id="mc-fb-${i}"></div>
-    `;
-    container.appendChild(card);
-  });
+function buildDots(){
+  const bar=document.getElementById('dots-bar');bar.innerHTML='';
+  shuffled.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' current':'');d.id='dot-'+i;bar.appendChild(d);});
 }
 
-// ============================================================
-//  INTERACTION
-// ============================================================
-function selectTF(i, val) {
-  if (submitted) return;
-  const wasNull = tfAnswers[i] === null;
-  tfAnswers[i] = val;
-  if (wasNull) { answeredCount++; updateAnsweredCount(); }
-  document.getElementById(`tf-${i}-true`).classList.toggle('selected', val === true);
-  document.getElementById(`tf-${i}-false`).classList.toggle('selected', val === false);
+function updateDot(i,ok){
+  const d=document.getElementById('dot-'+i);if(d){d.classList.remove('current');d.classList.add(ok?'done-ok':'done-bad');}
+  const next=document.getElementById('dot-'+(i+1));if(next)next.classList.add('current');
 }
 
-function selectMC(i, j) {
-  if (submitted) return;
-  const wasNull = mcAnswers[i] === null;
-  mcAnswers[i] = j;
-  if (wasNull) { answeredCount++; updateAnsweredCount(); }
-  const labels = ['A','B','C','D'];
-  labels.forEach((_,k) => {
-    document.getElementById(`mc-${i}-${k}`).classList.toggle('selected', k === j);
-  });
+function renderQuestion(){
+  answered=false;
+  const q=shuffled[current];
+  const wrap=document.getElementById('q-wrap');
+  wrap.style.display='block';wrap.style.animation='none';void wrap.offsetWidth;wrap.style.animation='slideIn .35s ease';
+  document.getElementById('q-card').className='q-card';
+  document.getElementById('q-num-label').textContent='Pregunta '+(current+1);
+  document.getElementById('q-type-tag').textContent=q.type==='tf'?'Verdadero / Falso':'Selección Múltiple';
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=(current+1)+' / '+shuffled.length;
+  const fb=document.getElementById('q-feedback');fb.className='q-feedback';fb.textContent='';
+  const opts=document.getElementById('q-options');opts.innerHTML='';
+  if(q.type==='tf'){
+    opts.innerHTML='<div class="tf-opts"><button class="tf-btn" id="btn-true" onclick="answerTF(true)">✅ Verdadero</button><button class="tf-btn" id="btn-false" onclick="answerTF(false)">❌ Falso</button></div>';
+  }else{
+    const labels=['A','B','C','D'];const div=document.createElement('div');div.className='mc-opts';
+    q.opts.forEach((opt,j)=>{const btn=document.createElement('button');btn.className='mc-btn';btn.id='mc-btn-'+j;btn.innerHTML='<span class="opt-label">'+labels[j]+'</span>'+opt;btn.onclick=()=>answerMC(j);div.appendChild(btn);});
+    opts.appendChild(div);
+  }
+  document.getElementById('next-btn').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function updateAnsweredCount() {
-  document.getElementById('answered-count').textContent = `${answeredCount}/100`;
+function answerTF(val){
+  if(answered)return;answered=true;
+  const q=shuffled[current];const ok=val===q.a;if(ok)correctCount++;
+  const t=document.getElementById('btn-true'),f=document.getElementById('btn-false');
+  t.disabled=f.disabled=true;
+  (q.a?t:f).classList.add('is-correct');
+  if(!ok)(val?t:f).classList.add('is-wrong');
+  showFeedback(ok,q.a?'Verdadero':'Falso');updateDot(current,ok);
+  document.getElementById('q-card').classList.add(ok?'correct':'wrong');showNext();
 }
 
-// ============================================================
-//  SUBMIT
-// ============================================================
-function submitQuiz() {
-  submitted = true;
+function answerMC(j){
+  if(answered)return;answered=true;
+  const q=shuffled[current];const ok=j===q.a;if(ok)correctCount++;
+  const labels=['A','B','C','D'];
+  q.opts.forEach((_,k)=>{const btn=document.getElementById('mc-btn-'+k);btn.disabled=true;if(k===q.a)btn.classList.add('is-correct');if(k===j&&!ok)btn.classList.add('is-wrong');});
+  showFeedback(ok,labels[q.a]+') '+q.opts[q.a]);updateDot(current,ok);
+  document.getElementById('q-card').classList.add(ok?'correct':'wrong');showNext();
+}
+
+function showFeedback(ok,correctAns){
+  const fb=document.getElementById('q-feedback');
+  fb.textContent=ok?'✅ ¡Correcto! ¡Excelente!':'❌ Incorrecto. La respuesta correcta es: '+correctAns;
+  fb.className='q-feedback show '+(ok?'correct-fb':'wrong-fb');
+}
+
+function showNext(){
+  const btn=document.getElementById('next-btn');btn.style.display='block';
+  btn.textContent=current<shuffled.length-1?'Siguiente pregunta →':'📋 Ver resultados';
+}
+
+function nextQuestion(){current++;if(current>=shuffled.length)finishQuiz();else renderQuestion();}
+
+function finishQuiz(){
   clearInterval(timerInterval);
-  document.getElementById('submit-btn').disabled = true;
-
-  let tfCorrect = 0, mcCorrect = 0;
-
-  // Grade TF
-  tfQuestions.forEach((item, i) => {
-    const card = document.getElementById(`tf-card-${i}`);
-    const fb = document.getElementById(`tf-fb-${i}`);
-    const userAns = tfAnswers[i];
-    const correct = item.a;
-    const trueBtn = document.getElementById(`tf-${i}-true`);
-    const falseBtn = document.getElementById(`tf-${i}-false`);
-
-    // disable
-    trueBtn.disabled = true; falseBtn.disabled = true;
-
-    // mark correct btn
-    if (correct) document.getElementById(`tf-${i}-true`).classList.add('is-correct');
-    else document.getElementById(`tf-${i}-false`).classList.add('is-correct');
-
-    if (userAns === null) {
-      fb.textContent = `⚠️ Sin responder. Respuesta correcta: ${correct ? 'Verdadero' : 'Falso'}`;
-      fb.className = 'q-feedback show wrong-fb';
-      card.classList.add('wrong');
-    } else if (userAns === correct) {
-      tfCorrect++;
-      fb.textContent = '✅ ¡Correcto!';
-      fb.className = 'q-feedback show correct-fb';
-      card.classList.add('correct');
-    } else {
-      // mark user wrong
-      const wrongId = userAns ? `tf-${i}-true` : `tf-${i}-false`;
-      document.getElementById(wrongId).classList.add('is-wrong');
-      fb.textContent = `❌ Incorrecto. Respuesta correcta: ${correct ? 'Verdadero' : 'Falso'}`;
-      fb.className = 'q-feedback show wrong-fb';
-      card.classList.add('wrong');
-    }
-  });
-
-  // Grade MC
-  const labels = ['A','B','C','D'];
-  mcQuestions.forEach((item, i) => {
-    const card = document.getElementById(`mc-card-${i}`);
-    const fb = document.getElementById(`mc-fb-${i}`);
-    const userAns = mcAnswers[i];
-    const correct = item.a;
-
-    labels.forEach((_,k) => {
-      const btn = document.getElementById(`mc-${i}-${k}`);
-      btn.disabled = true;
-    });
-
-    document.getElementById(`mc-${i}-${correct}`).classList.add('is-correct');
-
-    if (userAns === null) {
-      fb.textContent = `⚠️ Sin responder. Respuesta correcta: ${labels[correct]}) ${item.opts[correct]}`;
-      fb.className = 'q-feedback show wrong-fb';
-      card.classList.add('wrong');
-    } else if (userAns === correct) {
-      mcCorrect++;
-      fb.textContent = '✅ ¡Correcto!';
-      fb.className = 'q-feedback show correct-fb';
-      card.classList.add('correct');
-    } else {
-      document.getElementById(`mc-${i}-${userAns}`).classList.add('is-wrong');
-      fb.textContent = `❌ Incorrecto. Respuesta correcta: ${labels[correct]}) ${item.opts[correct]}`;
-      fb.className = 'q-feedback show wrong-fb';
-      card.classList.add('wrong');
-    }
-  });
-
-  const total = tfCorrect + mcCorrect;
-  const wrong = 100 - total;
-
-  document.getElementById('score-display').textContent = total;
-  document.getElementById('tf-score').textContent = tfCorrect;
-  document.getElementById('mc-score').textContent = mcCorrect;
-  document.getElementById('wrong-count').textContent = wrong;
-
-  let msg = '';
-  if (total >= 90) msg = '🏆 ¡Excelente! Dominas el yoga a la perfección. Namaste 🙏';
-  else if (total >= 75) msg = '🌟 ¡Muy bien! Tienes un sólido conocimiento del yoga.';
-  else if (total >= 60) msg = '🌱 Buen esfuerzo. Sigue practicando y meditando.';
-  else msg = '🔄 Repasa el material y vuelve a intentarlo. ¡Tú puedes!';
-  document.getElementById('result-msg').textContent = msg;
-
-  const box = document.getElementById('result-box');
-  box.style.display = 'block';
-  box.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('q-wrap').style.display='none';
+  document.getElementById('timer-bar').style.display='none';
+  document.getElementById('dots-bar').style.display='none';
+  const wrong=shuffled.length-correctCount;const pct=Math.round((correctCount/shuffled.length)*100);
+  document.getElementById('score-display').textContent=correctCount;
+  document.getElementById('r-correct').textContent=correctCount;
+  document.getElementById('r-wrong').textContent=wrong;
+  document.getElementById('r-pct').textContent=pct+'%';
+  let msg='';
+  if(pct>=90)msg='🏆 ¡Excelente! Dominas el yoga a la perfección. Namaste 🙏';
+  else if(pct>=75)msg='🌟 ¡Muy bien! Tienes un sólido conocimiento del yoga.';
+  else if(pct>=60)msg='🌱 Buen esfuerzo. Sigue practicando y meditando.';
+  else msg='🔄 Repasa el material y vuelve a intentarlo. ¡Tú puedes!';
+  document.getElementById('result-msg').textContent=msg;
+  const rs=document.getElementById('result-screen');rs.style.display='block';rs.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-// ============================================================
-//  TIMER
-// ============================================================
-function startTimer() {
-  const display = document.getElementById('timer-display');
-  const progress = document.getElementById('timer-progress');
-  const total = totalSeconds;
-  timerInterval = setInterval(() => {
-    totalSeconds--;
-    if (totalSeconds <= 0) {
-      clearInterval(timerInterval);
-      display.textContent = '00:00';
-      progress.style.width = '0%';
-      if (!submitted) submitQuiz();
-      return;
-    }
-    const m = Math.floor(totalSeconds / 60);
-    const s = totalSeconds % 60;
-    display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    progress.style.width = `${(totalSeconds/total)*100}%`;
-    if (totalSeconds <= 300) { // last 5 min
-      display.classList.add('urgent');
-      progress.style.background = 'linear-gradient(90deg, #E53935, var(--lotus))';
-    }
-  }, 1000);
+function startTimer(){
+  const display=document.getElementById('timer-display');const progress=document.getElementById('timer-progress');
+  timerInterval=setInterval(()=>{
+    totalSecs--;
+    if(totalSecs<=0){clearInterval(timerInterval);display.textContent='00:00';progress.style.width='0%';finishQuiz();return;}
+    const m=Math.floor(totalSecs/60);const s=totalSecs%60;
+    display.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    progress.style.width=(totalSecs/TOTAL*100)+'%';
+    if(totalSecs<=300){display.classList.add('urgent');progress.style.background='linear-gradient(90deg,#E53935,var(--lotus))';}
+  },1000);
 }
 
-// ============================================================
-//  RESET
-// ============================================================
-function resetQuiz() {
-  tfAnswers = new Array(50).fill(null);
-  mcAnswers = new Array(50).fill(null);
-  submitted = false;
-  answeredCount = 0;
-  totalSeconds = 30 * 60;
-  document.getElementById('tf-section').innerHTML = '';
-  document.getElementById('mc-section').innerHTML = '';
-  document.getElementById('result-box').style.display = 'none';
-  document.getElementById('submit-btn').disabled = false;
+function resetQuiz(){
+  clearInterval(timerInterval);
+  document.getElementById('result-screen').style.display='none';
   document.getElementById('timer-display').classList.remove('urgent');
-  document.getElementById('timer-progress').style.background = 'linear-gradient(90deg, var(--sage), var(--saffron))';
-  updateAnsweredCount();
-  clearInterval(timerInterval);
-  buildTF(); buildMC();
-  startTimer();
-  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('timer-progress').style.background='linear-gradient(90deg,var(--sage),var(--saffron))';
+  document.getElementById('start-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-// ============================================================
-//  INIT
-// ============================================================
-buildTF();
-buildMC();
-startTimer();
 </script>
 </body>
 </html>
